@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>蝦毀購物</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef2f4;--card:#fff;--ink:#14252d;--mute:#5d6f78;--line:#d5dde1;--brand:#0b6e75;--hot:#d62f55;--tag:#ffd84d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f181c;--card:#18252b;--ink:#e7eff2;--mute:#9bafb8;--line:#2d3f47;--hot:#ff6f8d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f181c;--card:#18252b;--ink:#e7eff2;--mute:#9bafb8;--line:#2d3f47;--hot:#ff6f8d;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif}
+header{background:var(--brand);color:#fff;padding:14px 16px}
+.bar,.layout{max-width:1200px;margin:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+aside{padding:16px 0 16px 16px;text-align:center}
+.phone{width:264px;height:540px;margin:0 auto 12px;border:9px solid #111;border-radius:44px;background:linear-gradient(160deg,#173f5f,#0b6e75);position:relative;overflow:hidden;color:#fff;box-shadow:0 0 0 2px #888}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:80px;height:23px;border-radius:20px;background:#000;z-index:2}
+.clock{padding-top:62px;font-size:56px;font-weight:300;line-height:1.2}
+#notice{position:absolute;top:40px;left:8px;right:8px;border:0;border-radius:18px;background:#f5f7f8f2;color:#14252d;text-align:left;padding:10px 12px;font-size:13px;z-index:3;transform:translateY(-180%);visibility:hidden;transition:transform .45s cubic-bezier(.2,1.2,.4,1),visibility .45s}
+#notice.show{transform:none;visibility:visible}
+#notice b{display:block}
+.homebar{position:absolute;bottom:7px;left:30%;right:30%;height:4px;border-radius:4px;background:#fff}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}aside{padding:16px}}
+@media(prefers-reduced-motion:reduce){#notice{transition:none}}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;margin-right:8px}.logo span{background:var(--tag);color:#14252d;padding:0 8px;border-radius:4px 14px}
+.bar input{flex:1;min-width:160px}
+main{padding:16px}
+input,select,textarea{font:inherit;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid var(--brand);border-radius:6px;padding:8px 16px;background:var(--card);color:var(--ink)}
+.main-btn{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:700}
+.tab{background:transparent;color:#fff;border-color:#fff}.tab[aria-pressed=true]{background:#fff;color:#0b6e75}
+.panel{background:var(--card);border-radius:10px;padding:20px}
+.form{display:grid;grid-template-columns:1fr 1.3fr;gap:24px}
+@media(max-width:720px){.form{grid-template-columns:1fr}}
+label{display:block;font-weight:700;margin-bottom:12px}label input,label select,label textarea{font-weight:400;margin-top:4px}
+.drop{border:2px dashed var(--brand);border-radius:10px;aspect-ratio:1;display:grid;place-items:center;text-align:center;cursor:pointer;padding:12px;position:relative}
+.drop.over{background:#0b6e7522}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs div{position:relative;width:72px;height:72px}.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.thumbs button{position:absolute;top:0;right:0;padding:0 7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--hot);min-height:1.6em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.item{background:var(--card);border-radius:8px;overflow:hidden;cursor:pointer;border:1px solid var(--line);padding:0;text-align:left;display:block}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.item div{padding:8px 10px}.name{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.price{color:var(--hot);font-size:20px;font-weight:800}.old{color:var(--mute);text-decoration:line-through;font-size:13px;margin-left:6px}
+small{color:var(--mute)}
+dialog{border:0;border-radius:10px;background:var(--card);color:var(--ink);width:min(520px,92vw);padding:18px}
+dialog::backdrop{background:#0009}
+dialog .big{width:100%;aspect-ratio:1;object-fit:contain}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14252d;color:#fff;padding:10px 18px;border-radius:8px;z-index:20;white-space:nowrap}
+#mobile{position:fixed;inset:0;z-index:15;background:#000;text-align:center;overscroll-behavior:none}
+#screen{width:100%;height:100%;background:#000;color:#fff;position:relative;overflow:hidden;cursor:pointer}
+.status{display:flex;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top,0px)) 24px 0;font-size:14px;font-weight:700}
+.quick{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));left:36px;right:36px;display:flex;justify-content:space-between;pointer-events:none}
+.quick span{width:50px;height:50px;border-radius:50%;background:#0006;display:grid;place-items:center;font-size:22px}
+.homebar{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;width:134px;margin-left:-67px;height:5px;border-radius:5px;background:#fff}
+#screen.on{background:linear-gradient(160deg,#243b6b,#0b6e75 60%,#d9738a);cursor:default}
+#wake{width:100%;height:100%;background:transparent;border:0;color:transparent}
+#lock{width:100%;max-width:430px;margin:auto;padding:0 10px;height:100%;display:flex;flex-direction:column}
+#date{margin-top:28px;font-size:18px}
+#clock{font-size:88px;font-weight:200;line-height:1.1}
+#notes{flex:1;overflow:hidden auto;margin:20px 0 110px}
+.note{display:block;width:100%;margin-bottom:8px;border:0;border-radius:18px;background:#f5f7f8f2;color:#14252d;text-align:left;font-size:13px;touch-action:pan-y;user-select:none;cursor:grab}
+.note b,.note span,.note small{display:block;color:inherit}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo">蝦<span>毀</span></div>
+  <input id="search" type="search" placeholder="搜尋商品名稱" aria-label="搜尋商品">
+  <button class="tab" id="tShop">逛商城</button>
+  <button class="tab" id="tSell">我要上架</button>
+  <button class="tab" id="tPhone">手機畫面</button>
+</div></header>
+<div class="layout">
+<main>
+<section id="sell" class="panel">
+  <h2>新增商品</h2>
+  <form id="form" class="form" novalidate>
+    <div>
+      <div class="drop" id="drop"><div><b>點擊或拖曳圖片到這裡</b><br><small>最多 5 張，第一張為封面</small></div>
+      <input type="file" id="file" accept="image/*" multiple aria-label="上傳商品圖片"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div>
+      <label>商品名稱<input id="name" maxlength="60" placeholder="例如：手工陶瓷馬克杯"></label>
+      <label>分類<select id="cat"><option>生活居家</option><option>服飾配件</option><option>3C 電子</option><option>美妝保養</option><option>食品</option><option>其他</option></select></label>
+      <div class="two">
+        <label>售價（NT$）<input id="price" type="number" min="1" inputmode="numeric"></label>
+        <label>原價（選填）<input id="old" type="number" min="1" inputmode="numeric"></label>
+        <label>庫存數量<input id="stock" type="number" min="1" value="1" inputmode="numeric"></label>
+        <label>運費（NT$）<input id="ship" type="number" min="0" value="60" inputmode="numeric"></label>
+      </div>
+      <label>商品描述<textarea id="desc" rows="4" placeholder="尺寸、材質、出貨時間"></textarea></label>
+      <div class="err" id="err" role="alert"></div>
+      <button class="main-btn">上架商品</button>
+    </div>
+  </form>
+</section>
+<section id="shop" hidden>
+  <h2>已上架商品 <small id="count"></small></h2>
+  <div class="grid" id="grid"></div>
+  <p id="empty"></p>
+</section>
+</main>
+</div>
+<section id="mobile" hidden>
+  <div id="screen">
+    <button id="wake" type="button" aria-label="點一下喚醒螢幕">喚醒</button>
+    <div id="lock" hidden><div class="status"><span>🔒</span><span>5G 🔋</span></div><div id="date"></div><div id="clock"></div><div id="notes"></div><div class="quick" aria-hidden="true"><span>🔦</span><span>📷</span></div><div class="homebar"></div></div>
+  </div>
+</section>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+let items=[],pics=[],timer;
+try{items=JSON.parse(localStorage.getItem('xiahui'))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('xiahui',JSON.stringify(items));return true}catch(e){return false}};
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const money=v=>'NT$'+Number(v).toLocaleString();
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2500)}
+function view(v){$('sell').hidden=v!=='sell';$('shop').hidden=v!=='shop';$('tSell').setAttribute('aria-pressed',v==='sell');$('tShop').setAttribute('aria-pressed',v==='shop');if(v==='shop')render()}
+
+function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const s=Math.min(1,800/Math.max(i.width,i.height)),c=el('canvas',{width:i.width*s,height:i.height*s}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=u})}
+async function addFiles(list){
+  $('err').textContent='';
+  for(const f of [...list]){
+    if(pics.length>=5){$('err').textContent='最多只能上傳 5 張圖片';break}
+    try{pics.push(await shrink(f))}catch(e){$('err').textContent='無法讀取此圖片，請改用 JPG 或 PNG'}
+  }
+  thumbs();
+}
+function thumbs(){$('thumbs').replaceChildren(...pics.map((p,i)=>el('div',{},el('img',{src:p,alt:'預覽 '+(i+1)}),el('button',{type:'button',textContent:'×',ariaLabel:'移除圖片',onclick:()=>{pics.splice(i,1);thumbs()}}))))}
+$('file').onchange=e=>{addFiles(e.target.files).then(()=>e.target.value='')};
+['dragover','dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.toggle('over',t==='dragover');if(t==='drop')addFiles(e.dataTransfer.files)}));
+
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const g=id=>$(id).value.trim(),price=Number(g('price')),stock=Number(g('stock')),ship=Number(g('ship'));
+  const msg=!pics.length?'請至少上傳 1 張圖片':!g('name')?'請輸入商品名稱':!(price>0)?'請輸入大於 0 的售價':!(Number.isInteger(stock)&&stock>0)?'庫存請輸入正整數':!(ship>=0)?'運費不可為負數':'';
+  $('err').textContent=msg;if(msg)return;
+  items.unshift({id:Date.now(),name:g('name'),cat:g('cat'),price,old:Number(g('old')),stock,ship,desc:g('desc'),pics:[...pics]});
+  const ok=save();
+  e.target.reset();pics=[];thumbs();$('search').value='';view('shop');
+  toast(ok?'上架成功':'已上架，但無法儲存，重新整理後會消失');
+};
+
+function render(){
+  const q=$('search').value.trim().toLowerCase(),list=items.filter(p=>p.name.toLowerCase().includes(q));
+  $('count').textContent=list.length+' 件';
+  $('empty').textContent=list.length?'':items.length?'找不到符合的商品，換個關鍵字試試。':'目前沒有商品，點「我要上架」新增第一件。';
+  $('grid').replaceChildren(...list.map(p=>{
+    const price=el('span',{className:'price',textContent:money(p.price)});
+    const info=el('div',{},el('span',{className:'name',textContent:p.name}),price);
+    if(p.old>p.price)info.append(el('span',{className:'old',textContent:money(p.old)}));
+    info.append(el('br'),el('small',{textContent:p.cat+'｜庫存 '+p.stock}));
+    return el('button',{className:'item',onclick:()=>detail(p)},el('img',{src:p.pics[0],alt:p.name}),info);
+  }));
+}
+function detail(p){
+  const big=el('img',{className:'big',src:p.pics[0],alt:p.name});
+  const del=el('button',{textContent:'下架商品'});
+  del.onclick=()=>{if(del.textContent==='下架商品'){del.textContent='再按一次確認下架';return}items=items.filter(x=>x.id!==p.id);save();$('dlg').close();render();toast('已下架')};
+  $('dlg').replaceChildren(big,
+    el('div',{className:'row'},...(p.pics.length>1?p.pics.map((s,i)=>el('button',{textContent:'圖 '+(i+1),onclick:()=>big.src=s})):[])),
+    el('h3',{textContent:p.name}),
+    el('div',{className:'price',textContent:money(p.price)}),
+    el('small',{textContent:'運費 '+money(p.ship)+'｜庫存 '+p.stock+'｜'+p.cat}),
+    el('p',{textContent:p.desc||'賣家未填寫描述',style:'white-space:pre-wrap'}),
+    el('div',{className:'row'},el('button',{textContent:'關閉',onclick:()=>$('dlg').close()}),del));
+  $('dlg').showModal();
+}
+$('search').oninput=()=>view('shop');
+$('tShop').onclick=()=>view('shop');
+$('tSell').onclick=()=>view('sell');
+function phone(on){document.body.style.overflow=on?'hidden':'';if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});$('mobile').hidden=!on;$('screen').classList.remove('on');$('wake').hidden=false;$('lock').hidden=true}
+function openShop(){phone(false);$('search').value='';view('shop');scrollTo(0,0)}
+function note(p){
+  const n=el('button',{type:'button',className:'note'},el('small',{textContent:'🦐 蝦毀購物'}),el('b',{textContent:'上架成功 🎉'}),el('span',{textContent:'「'+p.name+'」已上架，售價 '+money(p.price)+'，庫存 '+p.stock+' 件'}));
+  let x=null,dx=0;
+  n.onpointerdown=e=>{x=e.clientX;dx=0;n.setPointerCapture(e.pointerId)};
+  n.onpointermove=e=>{if(x===null)return;dx=Math.max(0,e.clientX-x);n.style.transform='translateX('+dx+'px)'};
+  n.onpointerup=n.onpointercancel=()=>{x=null;n.style.transform='';if(dx>90)openShop();dx=0};
+  n.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();openShop()}};
+  return n;
+}
+function emptyNote(){
+  const n=note({name:'',price:0,stock:0});
+  n.children[1].textContent='尚未上架商品';n.children[2].textContent='上架第一件商品後，這裡會顯示通知';
+  return n;
+}
+$('wake').onclick=()=>{
+  try{$('mobile').requestFullscreen?.().catch(()=>{})}catch(e){}
+  const d=new Date();
+  $('date').textContent=d.toLocaleDateString('zh-TW',{month:'long',day:'numeric',weekday:'long'});
+  $('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+  $('notes').replaceChildren(...(items.length?items.map(note):[emptyNote()]));
+  $('screen').classList.add('on');$('wake').hidden=true;$('lock').hidden=false;
+};
+$('tPhone').onclick=()=>phone(true);
+function route(){view(location.hash==='#shop'?'shop':'sell');phone(location.hash==='#phone')}
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
